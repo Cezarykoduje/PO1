@@ -3,65 +3,38 @@
 using namespace std;
 
 int main() {
-	const char* przyklady[] = {
-		"x^2-2x+5",
-		"x^3 - x^2 + 2x - 7.5",
-		"2.5x^3 + x - 4",
-		"-x^4 + 3",
-		"7",
-		"0",
-		"x^2 + 3x^2 - x",
-		"x^5 + 2x^2 - 1",
-		"x^2 + 1",
-		"  x ^ 2 + 3 ",
-		"x^2+",
-		"x^2++3",
-		"x^2+-3",
-		"2 3x+1",
-		"x^",
-		"x^2 abc",
-		"x^-2",
-		"" };
+	cout << "=== TEST WARIANTU 1: JEDNOMIAN DZIEDZICZY PO WIELOMIAN ===" << endl;
 
-	int ile = sizeof(przyklady) / sizeof(przyklady[0]);
+	// 1. Test konstruktorów Jednomianu
+	Jednomian jDomyslny;
+	Jednomian jParam(3.5, 4);
+	Jednomian jStala(7.0);
+	Jednomian jPoprawny("-2x^3");
+	Jednomian jBledny("2x^3 + 5x");
 
-	for (int i = 0; i < ile; i++) {
-		cout << przyklady[i] << " = ";
+	cout << "Domyslny: " << jDomyslny << endl;
+	cout << "Parametryczny (3.5, 4): " << jParam << endl;
+	cout << "Stala (7.0): " << jStala << endl;
+	cout << "Z napisu (\"-2x^3\"): " << jPoprawny << endl;
+	cout << "Z blednego napisu (\"2x^3 + 5x\"): " << jBledny << endl;
 
-		Wielomian w(przyklady[i]);
+	// 2. Test dziedziczenia metod z klasy Wielomian
+	cout << "\n--- Metody odziedziczone z Wielomian ---" << endl;
+	cout << "Stopien " << jParam << " = " << jParam.PobierzStopien() << endl;
+	cout << "Wartosc " << jParam << " dla x=2.0 = " << jParam(2.0) << endl;
+	cout << "Pochodna z " << jParam << " = " << jParam.Pochodna() << endl;
 
-		if (w.PobierzStopien() == 0 && w.PobierzWspolczynnik(0) == 0 && przyklady[i][0] != '0') {
-			cout << "Niepoprawny Wielomian" << endl;
-		}
-		else {
-			w.Pokaz();
-			cout << endl;
-		}
-	}
+	// 3. Test interakcji Jednomian <-> Wielomian
+	Wielomian w("x^4 + 2x + 1");
+	Wielomian suma = w + jParam;
+	cout << "\nSuma " << w << " + " << jParam << " = " << suma << endl;
 
-	cout << "\n--- TESTY ---" << endl;
-
-	Wielomian a("x^2 + 5x + 6");
-	Wielomian b("x + 2");
-	cout << "a = " << a << ", b = " << b << endl << endl;
-	cout << "a / b = " << (a / b) << endl;
-	cout << "a % b = " << (a % b) << endl;
-	cout << "10.5 + b = " << (10.5 + b) << endl;
-	cout << "b * 2.0 = " << (b * 2.0) << endl << endl;
-
-	Wielomian kopia = a;
-	Wielomian przypisany;
-	przypisany = b;
-	cout << "Kopia a: " << kopia << ", Przypisany b: " << przypisany << endl << endl;
-
-	cout << "Pochodna z a: " << a.Pochodna() << endl;
-	cout << "Wartosc a(2) schematem Hornera: " << a(2.0) << endl;
-	cout << "Wspolczynnik przy x^1 w a: " << a[1] << endl << endl;
-
-	Wielomian zKlawiatury;
-	cout << "Podaj wlasny wielomian: ";
-	cin >> zKlawiatury;
-	cout << "Wczytano: " << zKlawiatury << endl;
+	// 4. Test dzielenia wykorzystujacego Jednomian wewnatrz PodzielZReszta
+	Wielomian dzielna("x^3 - 2x^2 - 4");
+	Wielomian dzielnik("x - 3");
+	cout << "\n--- Test dzielenia z uzyciem Jednomianu ---" << endl;
+	cout << "(" << dzielna << ") / (" << dzielnik << ") = " << (dzielna / dzielnik) << endl;
+	cout << "(" << dzielna << ") % (" << dzielnik << ") = " << (dzielna % dzielnik) << endl;
 
 	return 0;
 }

@@ -1,9 +1,8 @@
 #pragma once
 #include <iostream>
 
-class Wielomian
-{
-private:
+class Wielomian {
+protected:
 	double* wsp;
 	int stopien;
 	void ZaktualizujStopien();
@@ -38,6 +37,15 @@ public:
 		return 0.0;
 	}
 };
+
+class Jednomian : public Wielomian {
+public:
+	Jednomian() : Wielomian() {}
+	Jednomian(double wspolczynnik, int stopien);
+	Jednomian(double wyrazWolny) : Wielomian(wyrazWolny) {}
+	Jednomian(const char* napis);
+};
+
 std::ostream& operator<<(std::ostream& os, const Wielomian& w);
 std::istream& operator>>(std::istream& is, Wielomian& w);
 

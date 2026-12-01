@@ -293,30 +293,22 @@ Wielomian Wielomian::PodzielZReszta(const Wielomian& wi2, Wielomian& reszta) con
 		return Wielomian(0.0);
 	}
 
-	int stopienWyniku = stopien - wi2.stopien;
-	double* nowyWsp = new double[stopienWyniku + 1];
-	for (int i = 0; i <= stopienWyniku; i++)
-		nowyWsp[i] = 0;
-
+	Wielomian iloraz(0.0);
 	reszta = *this;
+	
 	while (reszta.stopien >= wi2.stopien) {
 		int aktualnyStopien = reszta.stopien - wi2.stopien;
 		double mnoznik = reszta.wsp[reszta.stopien] / wi2.wsp[wi2.stopien];
 
-		nowyWsp[aktualnyStopien] = mnoznik;
+		Jednomian skladnik(mnoznik, aktualnyStopien);
 
-		for (int i = 0; i <= wi2.stopien; i++)
-			reszta.wsp[aktualnyStopien + i] -= mnoznik * wi2.wsp[i];
-
-		reszta.ZaktualizujStopien();
+		iloraz += skladnik;
+		reszta -= (skladnik * wi2);
 
 		if (reszta.stopien == 0 && reszta.wsp[0] == 0)
 			break;
 	}
 
-	Wielomian iloraz(nowyWsp, stopienWyniku + 1);
-	delete[] nowyWsp;
-	iloraz.ZaktualizujStopien();
 	return iloraz;
 }
 
@@ -392,4 +384,32 @@ Wielomian Wielomian::Pochodna() const {
 	Wielomian wynik(nowaT, stopien);
 	delete[] nowaT;
 	return wynik;
+}
+
+Jednomian::Jednomian(double wspolczynnik, int st) {
+	delete[] wsp;
+
+	if (st < 0 || wspolczynnik == 0.0) {
+		stopien = 0;
+		wsp = new double[1] { 0.0 };
+	}
+	else {
+		stopien = st;
+		wsp = new double[stopien + 1];
+		for (int i = 0; i < stopien; i++) {
+			wsp[i] = 0.0;
+		}
+		wsp[stopien] = wspolczynnik;
+	}
+}
+
+Jednomian::Jednomian(const char* napis) : Wielomian(napis) {
+	for (int i = 0; i < stopien; i++) {
+		if (wsp[i] != 0.0) {
+			delete[] wsp;
+			stopien = 0;
+			wsp = new double[1] { 0.0 };
+			return;
+		}
+	}
 }
